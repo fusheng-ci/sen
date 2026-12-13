@@ -11,8 +11,9 @@ jobs:
   enable:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Enable Auto Sign
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh workflow enable auto_sign.yaml
+          gh workflow enable auto_sign.yaml --repo fusheng-ci/sen
